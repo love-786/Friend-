@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Funny Eid Friend Card</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #1a1a2e;
+    color: #fff;
+    overflow-x: hidden;
+}
+.page {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-sizing: border-box;
+    position: absolute;
+    top: 0;
+    left: 100vw;
+    transition: left 0.8s ease;
+}
+.active {
+    left: 0;
+}
+.btn {
+    margin-top: 20px;
+    padding: 10px 25px;
+    background: #ff4d6d;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+.btn:hover {
+    background: #ff1a4d;
+}
+
+/* Popup styles */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: #fff;
+    color: #000;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    z-index: 100;
+    transition: transform 0.3s ease;
+}
+.popup.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+.popup .ok-btn {
+    margin-top: 15px;
+    padding: 8px 20px;
+    background: #ff4d6d;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Final Page Moon */
+.moon-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin-bottom: 20px;
+}
+.moon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 50px;
+    height: 50px;
+    background: #fff;
+    border-radius: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    animation: growMoon 2s forwards;
+}
+@keyframes growMoon {
+    0% { transform: translate(-50%, -50%) scale(0); }
+    100% { transform: translate(-50%, -50%) scale(1.5); }
+}
+.star {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 3s infinite;
+}
+@keyframes twinkle {
+    0%, 100% { opacity: 0; }
+    50% { opacity: 1; }
+}
+.final-text {
+    margin-top: 20px;
+    font-size: 20px;
+    line-height: 1.5;
+}
+</style>
+</head>
+<body>
+
+<!-- Pages 1-5 -->
+<div class="page active" id="page1">
+    <div id="text1"></div>
+    <button class="btn" onclick="showPopup(1)">NO</button>
+</div>
+<div class="page" id="page2">
+    <div id="text2"></div>
+    <button class="btn" onclick="showPopup(2)">NO</button>
+</div>
+<div class="page" id="page3">
+    <div id="text3"></div>
+    <button class="btn" onclick="showPopup(3)">NO</button>
+</div>
+<div class="page" id="page4">
+    <div id="text4"></div>
+    <button class="btn" onclick="showPopup(4)">NO</button>
+</div>
+<div class="page" id="page5">
+    <div id="text5"></div>
+    <button class="btn" onclick="showPopup(5)">NO</button>
+</div>
+
+<!-- Last Page 6 -->
+<div class="page" id="page6">
+    <div class="moon-container">
+        <div class="moon"></div>
+        <!-- Floating Stars -->
+        <div class="star" style="top:10%; left:20%; animation-delay:0s;"></div>
+        <div class="star" style="top:30%; left:70%; animation-delay:0.5s;"></div>
+        <div class="star" style="top:70%; left:40%; animation-delay:1s;"></div>
+        <div class="star" style="top:50%; left:80%; animation-delay:1.5s;"></div>
+        <div class="star" style="top:20%; left:50%; animation-delay:2s;"></div>
+    </div>
+    <div class="final-text">
+        🌙 <strong>Advance Eid Mubarak! 💖</strong><br>
+        সবার আগে আমার কলিজার "buddy" কে জানাই 💕<br>
+        তুমি থাকলে সবকিছুই একটু বেশি সুন্দর লাগে 🥰<br>
+        আজকের দিনটা উপভোগ করো, ছোট ছোট আনন্দকে মনে রাখো 💞
+    </div>
+</div>
+
+<!-- Popup -->
+<div class="popup" id="popup">
+    <div id="popupText"></div>
+    <button class="ok-btn" onclick="closePopup()">OK</button>
+</div>
+
+<script>
+// Texts for pages
+const texts = [
+`শোনো, এবার ঈদে আমার বাড়িতে স্পেশাল বিরিয়ানি রান্না হচ্ছে! 🍲  
+কিন্তু একটা সমস্যা আছে, বাবুর্চি বলেছে তুমি যদি হাড়ির ওপর একবার নজর না দাও, তবে বিরিয়ানিটা নাকি ঠিকমতো সিদ্ধই হবে না!  
+তো, বিরিয়ানির মান রক্ষায় কি তুমি আসবে? 😂`,
+
+`সবাই ঈদে দামি দামি গিফট দেয়, কিন্তু আমি ঠিক করেছি তোমাকে একটা 'অদৃশ্য' বা ইনভিজিবল গিফট দেব! 🎁  
+ওটা দেখার জন্য তোমাকে ঈদের দিন আমার সামনে এসে ৫ মিনিট দাঁড়িয়ে থাকতে হবে। রাজি তো? 😉`,
+
+`ঈদের নতুন জামায় তোমাকে নাকি হুবহু 'চাঁদের মতো' লাগে! 🌙  
+তাই ভাবলাম চাঁদের সাথে একটা সেলফি তুলে রাখি, পরে যদি আবার মেঘে ঢেকে গিয়ে আমাবস্যা হয়ে যায়?  
+তো, সেই সেলফিটা কি ঈদের দিন তোলা যাবে? 📸`,
+
+`শুনলাম এবার ঈদে তুমি নাকি সবাইকে দুই হাত ভরে সালামি দিচ্ছ? 🧧  
+আমার পকেটটা কিন্তু এখন মরুভূমির মতো খাঁ খাঁ করছে!  
+তো, আমার পকেটটা কি তোমার দয়ায় একটু সবুজ হতে পারে? 🥰`,
+
+`জানো, জীবন বিজ্ঞানে পড়েছি কোষ (Cell) বিভাজন হয়ে নতুন কিছু তৈরি হয়।  
+কিন্তু আমার মনে হয় তোমার কিউটনেস প্রতি সেকেন্ডে বিভাজন হয়ে ডাবল হয়ে যাচ্ছে! 🧬  
+এটা কি কোনো স্পেশাল মিউটেশন? 😂`,
+
+`তুমি কি সারপ্রাইজ পছন্দ করো? আমি কথা দিচ্ছি এটা তোমার ভালো লাগবে!  
+কিন্তু এটা খুবই স্পেশাল!  
+তোমাকে এটা খুলতেই হবে প্লিজ? 😉`
+];
+
+// Popups for NO button
+const popups = [
+`হায় হায়! বিরিয়ানির ওপর এতো বড় অবিচার? তোমার মতো একজন 'বিখ্যাত খাদক' বন্ধু না আসলে তো হাড়িটাই কান্নাকাটি শুরু করবে! 😭  
+প্লিজ দয়া করো, বিরিয়ানিটার জীবন বাঁচাতে একটা 'হ্যাঁ' বলে দাও! 🍖✨`,
+
+`বাপরে! ফ্রিতে গিফট দিচ্ছি তাও নিতে চাইছো না? তোমার মতো এতো অলস মানুষ আমি আর জীবনেও দেখিনি! 😂  
+জলদি 'হ্যাঁ' বলো, নাহলে ওই স্পেশাল গিফটটা আমি নিজেই খেয়ে ফেলব! 🏃‍♂️💨`,
+
+`ওরে বাবা! এতো ভাব? আসমানি চাঁদেরও তো এতো ইগো নেই! 😂  
+তোমার ওই কিউট হাসিটা ক্যামেরায় বন্দি করতে না দিলে আমি কিন্তু ঈদের সেমাইই খাব না!  
+একটা 'হ্যাঁ' বলে দাও তো কিউটি! 🥺💖`,
+
+`বাপরে! পকেটে কি লোহার তালা মেরে রেখেছ?  
+তোমার মতো এমন 'মাল্টি-মিলিওনেয়ার' বন্ধুর কাছ থেকে একটু সালামি পাওয়া কি আমার ভাগ্যে নেই? 😂  
+প্লিজ 'হ্যাঁ' বলো, নাহলে আমি তোমার বাড়ির সামনে গিয়ে ধরনা দেব! 🧧😜`,
+
+`বাপরে! সায়েন্সের লজিকও মানছো না?  
+তোমার এই মায়াবী হাসিটা কি ল্যাবরেটরিতে তৈরি নাকি?  
+প্লিজ রিজেক্ট করো না, একটা 'হ্যাঁ' বলে আমার রিসার্চটা সাকসেসফুল করো! 🔬✨`,
+
+`এটা কিন্তু miss করা যাবে না 😳  
+তোমার মতো special মানুষের জন্য special surprise 😍  
+না বললে কিন্তু আমিই কষ্ট পাবো 😜  
+চলো, 'হ্যাঁ' চাপো আর দেখো 💞`
+];
+
+let currentPage = 0;
+
+// Typing effect
+function showText(pageId, text) {
+    const container = document.getElementById(pageId);
+    let i = 0;
+    container.innerHTML = "";
+    function typeWriter() {
+        if (i < text.length) {
+            container.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 20);
+        }
+    }
+    typeWriter();
+}
+
+// Show first page text
+showText('text1', texts[0]);
+
+// Next page after 10 sec
+const pagesCount = texts.length;
+setInterval(() => {
+    if(currentPage < pagesCount) nextPage();
+}, 10000);
+
+// Show next page
+function nextPage() {
+    if(currentPage < 5){
+        document.getElementById(`page${currentPage+1}`).classList.remove('active');
+        currentPage++;
+        document.getElementById(`page${currentPage+1}`).classList.add('active');
+        showText(`text${currentPage+1}`, texts[currentPage]);
+    }
+}
+
+// Show popup
+function showPopup(index) {
+    const popup = document.getElementById('popup');
+    document.getElementById('popupText').innerHTML = popups[index-1];
+    popup.classList.add('show');
+}
+
+// Close popup
+function closePopup() {
+    document.getElementById('popup').classList.remove('show');
+}
+</script>
+</body>
+</html>
